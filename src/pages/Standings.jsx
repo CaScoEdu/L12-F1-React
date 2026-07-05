@@ -66,14 +66,13 @@ export default function Standings({ season, onSelectDriver, onSelectTeam }) {
                   <span
                     className="table-link"
                     onClick={() => onSelectDriver(currentDriver)}
-                    // Il 'gap' distanzia automaticamente tutti gli elementi figli (bandiera e testo) di 10px
                     style={{
                       display: "inline-flex",
                       alignItems: "center",
                       gap: "10px",
                     }}
                   >
-                    {/* Se l'URL esiste, renderizza la mini-bandiera grafica ad alta definizione */}
+                    {/* Bandiera ad alta definizione */}
                     {flagUrl && (
                       <img
                         src={flagUrl}
@@ -82,17 +81,30 @@ export default function Standings({ season, onSelectDriver, onSelectTeam }) {
                           width: "20px",
                           height: "auto",
                           borderRadius: "2px",
-                          boxShadow: "0 1px 3px rgba(0,0,0,0.3)", // Un leggero bordo ombra che stacca sullo sfondo scuro
+                          boxShadow: "0 1px 3px rgba(0,0,0,0.3)",
                           flexShrink: 0,
                         }}
                       />
                     )}
-                    <strong>
-                      {currentDriver.name} {currentDriver.surname}
-                    </strong>
+
+                    {/* Nome completo: visibile solo su Desktop tramite CSS */}
+                    <span className="driver-full">
+                      <strong>
+                        {currentDriver.name} {currentDriver.surname}
+                      </strong>
+                    </span>
+
+                    {/* Sigla breve: visibile solo su Mobile tramite CSS */}
+                    <span className="driver-short">
+                      {currentDriver.shortName ||
+                        currentDriver.surname?.substring(0, 3).toUpperCase()}
+                    </span>
                   </span>
+
+                  {/* Questa parentesi con il nome breve rimane visibile SOLO su desktop accanto al nome completo */}
                   {currentDriver.shortName && (
                     <span
+                      className="driver-full" // Aggiunta la classe per nasconderla del tutto su mobile
                       style={{
                         fontSize: "0.8rem",
                         color: "#888",

@@ -140,19 +140,18 @@ td {
     gap: 6px !important;
   }
 }
-
-/* Di base, nascondiamo la sigla corta sui monitor grandi */
+/* Di base (Desktop) nascondiamo la scritta corta */
 .driver-short {
   display: none;
 }
 
-/* Su mobile invertiamo la visibilità */
+/* Su smartphone (schermi sotto i 600px) invertiamo le cose */
 @media (max-width: 600px) {
   .driver-full {
-    display: none; /* Nasconde "Max Verstappen" */
+    display: none !important; /* Nasconde il nome lungo e la vecchia parentesi */
   }
   .driver-short {
-    display: inline; /* Mostra "VER" */
+    display: inline !important; /* Mostra "VER", "HAM", ecc. */
     font-weight: bold;
   }
 }
